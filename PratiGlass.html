@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PratiGlass | Personal Water Glass Plan</title>
+<style>
+:root{--blue:#1677c8;--pale:#eaf7ff;--ink:#17324d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(160deg,#eaf7ff,#fff 60%);color:var(--ink);padding:24px}
+main{max-width:620px;margin:25px auto;background:white;border-radius:24px;padding:28px;box-shadow:0 12px 35px #1d5b8520}
+h1{margin:0;color:var(--blue)}.sub{color:#5b7890;margin-top:6px}
+.card{background:var(--pale);border-radius:16px;padding:18px;margin:20px 0}
+.glass{font-size:34px}button{border:0;background:var(--blue);color:white;border-radius:12px;padding:12px 16px;font-size:16px;cursor:pointer}
+input{width:100%;padding:12px;border:1px solid #c9dceb;border-radius:10px;font:inherit;margin:8px 0}
+small{color:#658097}ul{padding-left:20px}
+</style>
+</head>
+<body><main>
+<div class="glass">💧</div><h1>PratiGlass</h1><p class="sub">Pratibha’s personal water-glass plan</p>
+<div class="card"><h2>My daily hydration</h2><p>Use this simple tracker to keep a mindful record of water intake.</p>
+<label for="goal">Daily goal (glasses)</label><input id="goal" type="number" min="1" value="8">
+<p><strong id="count">0</strong> / <span id="goalText">8</span> glasses today</p>
+<button onclick="add()">＋ Add one glass</button> <button onclick="reset()">Reset today</button>
+<p id="progress">You’re just getting started 💙</p></div>
+<h3>Helpful reminders</h3><ul><li>Drink regularly throughout the day.</li><li>Adjust intake to your needs, activity, weather, and medical advice.</li><li>Don’t force excessive water intake.</li></ul>
+<small>Personal page file. Your progress is kept only in this open page and is not saved across sessions.</small>
+</main>
+<script>
+let n=0;const g=document.getElementById('goal');function update(){document.getElementById('count').textContent=n;document.getElementById('goalText').textContent=g.value;document.getElementById('progress').textContent=n>=Number(g.value)?'Goal reached—well done! 💧':'Keep sipping steadily through the day.'}function add(){n++;update()}function reset(){n=0;update()}g.addEventListener('input',update);
+</script></body></html>
